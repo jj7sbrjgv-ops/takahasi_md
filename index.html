@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高橋チャレンジ - 究極の連打ゲーム</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>TAKAHASHI CHALLENGE</h1>
+        </header>
+
+        <main>
+            <!-- モード選択画面 -->
+            <section id="menu-screen" class="screen active">
+                <div class="description">
+                    <p>伝説の16連打を超えろ！</p>
+                    <p>モードを選択してください</p>
+                </div>
+                <div class="mode-buttons">
+                    <button class="mode-btn" data-mode="speed">
+                        <span class="mode-title">連打速度測定</span>
+                        <span class="mode-info">1.0秒間の限界に挑む</span>
+                    </button>
+                    <button class="mode-btn" data-mode="endurance">
+                        <span class="mode-title">10秒耐久</span>
+                        <span class="mode-info">スタミナと精神力の戦い</span>
+                    </button>
+                    <button class="mode-btn" data-mode="random">
+                        <span class="mode-title">ランダムキー連打</span>
+                        <span class="mode-info">10秒間、次々と変わる指令を叩け</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ゲームプレイ画面 -->
+            <section id="game-screen" class="screen">
+                <div class="game-header">
+                    <div class="game-info">
+                        <div class="label">TIME</div>
+                        <div id="timer" class="value">0.00</div>
+                    </div>
+                    <div class="game-info">
+                        <div class="label">SCORE</div>
+                        <div id="score" class="value">0</div>
+                    </div>
+                </div>
+
+                <div id="target-display" class="target-area">
+                    <div id="next-key-label" class="next-label">HIT ANY KEY!</div>
+                    <div id="target-key" class="key-visual">?</div>
+                </div>
+
+                <div class="input-hint">
+                    指定されたキーを叩け！
+                </div>
+
+                <div class="game-controls">
+                    <button id="main-button" class="tap-btn">TAP!</button>
+                </div>
+            </section>
+
+            <!-- リザルト画面 -->
+            <section id="result-screen" class="screen">
+                <div class="result-message">
+                    <h2 id="result-title">FINISH!</h2>
+                    <div id="final-score" class="final-score">0</div>
+                    <div class="unit">HITS</div>
+                    <div id="record-message" class="record-message">Nice try!</div>
+                </div>
+                <div class="action-buttons">
+                    <button id="retry-btn" class="action-btn secondary">RETRY</button>
+                    <button id="back-btn" class="action-btn primary">MENU</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Takahashi Challenge Team</p>
+        </footer>
+    </div>
+
+    <!-- パーティクルコンテナ -->
+    <div id="particles"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
